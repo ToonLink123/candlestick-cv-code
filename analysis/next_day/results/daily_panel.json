@@ -1,0 +1,165 @@
+{
+  "target": "Adjusted close strictly higher on the next US trading session; flat is not up. No return-magnitude filter.",
+  "window": 20,
+  "image_size": 112,
+  "seed": 5554,
+  "cohort": [
+    "ABNB",
+    "BLDR",
+    "CAG",
+    "CBRE",
+    "CME",
+    "DOC",
+    "FRT",
+    "GOOGL",
+    "HAS",
+    "HCA",
+    "ICE",
+    "IEX",
+    "INTU",
+    "IRM",
+    "LH",
+    "MAS",
+    "MRK",
+    "NTRS",
+    "NWS",
+    "PGR",
+    "PH",
+    "PM",
+    "RF",
+    "STZ",
+    "SYF",
+    "TRGP",
+    "TRV",
+    "TXN",
+    "UNP",
+    "WDAY",
+    "WMB",
+    "WY"
+  ],
+  "unavailable": [],
+  "stocks_scored": 32,
+  "splits": {
+    "test": {
+      "n": 25420,
+      "start": "2023-01-03",
+      "last_target": "2026-03-06",
+      "up_fraction": 0.5228560188827694
+    },
+    "train": {
+      "n": 30000,
+      "start": "2010-01-04",
+      "last_target": "2021-06-30",
+      "up_fraction": 0.5230333333333334
+    },
+    "val": {
+      "n": 11832,
+      "start": "2021-07-01",
+      "last_target": "2022-12-20",
+      "up_fraction": 0.5095503718728871
+    }
+  },
+  "test_dates": 795,
+  "flat_test_returns": 113,
+  "validation_auc_by_epoch": {
+    "C": [
+      0.49883342865163144,
+      0.5034241129960433,
+      0.5070075312650354
+    ],
+    "CVI": [
+      0.5036358673899863,
+      0.49889139421968387,
+      0.5075129578626049
+    ]
+  },
+  "lightgbm_iterations": 25,
+  "metrics": {
+    "logistic": {
+      "n": 25420,
+      "correct": 12871,
+      "accuracy": 0.5063335955940205,
+      "auc": 0.4919821025374163,
+      "predicted_up": 0.755861526357199,
+      "coverage": 1.0,
+      "always_up_same_rows": 0.5228560188827694
+    },
+    "lightgbm": {
+      "n": 25420,
+      "correct": 13261,
+      "accuracy": 0.521675845790716,
+      "auc": 0.500710290666311,
+      "predicted_up": 0.939417781274587,
+      "coverage": 1.0,
+      "always_up_same_rows": 0.5228560188827694
+    },
+    "resnet18_C": {
+      "n": 25420,
+      "correct": 12843,
+      "accuracy": 0.5052321007081039,
+      "auc": 0.502944846424623,
+      "predicted_up": 0.5508261211644374,
+      "coverage": 1.0,
+      "always_up_same_rows": 0.5228560188827694
+    },
+    "resnet18_CVI": {
+      "n": 25420,
+      "correct": 12765,
+      "accuracy": 0.5021636506687648,
+      "auc": 0.5021679672683749,
+      "predicted_up": 0.5725413060582218,
+      "coverage": 1.0,
+      "always_up_same_rows": 0.5228560188827694
+    },
+    "always_up": {
+      "n": 25420,
+      "correct": 13291,
+      "accuracy": 0.5228560188827694,
+      "auc": 0.5,
+      "predicted_up": 1.0,
+      "coverage": 1.0,
+      "always_up_same_rows": 0.5228560188827694
+    },
+    "last_candle_green": {
+      "n": 25420,
+      "correct": 12407,
+      "accuracy": 0.48808025177025965,
+      "auc": 0.4872623963473342,
+      "predicted_up": 0.517309205350118,
+      "coverage": 1.0,
+      "always_up_same_rows": 0.5228560188827694
+    },
+    "rule_patterns": {
+      "n": 1506,
+      "correct": 720,
+      "accuracy": 0.47808764940239046,
+      "auc": 0.48121942573555476,
+      "predicted_up": 0.4541832669322709,
+      "coverage": 0.05924468922108576,
+      "always_up_same_rows": 0.5351925630810093
+    },
+    "image_patterns": {
+      "n": 3556,
+      "correct": 1795,
+      "accuracy": 0.5047806524184477,
+      "auc": 0.5057973011107976,
+      "predicted_up": 0.4831271091113611,
+      "coverage": 0.13988985051140834,
+      "always_up_same_rows": 0.5295275590551181
+    }
+  },
+  "cnn_minus_always_up": {
+    "difference_pp": -2.069236821400472,
+    "95pct_block_interval_pp": [
+      -3.4814402670490954,
+      -0.6283770741770572
+    ]
+  },
+  "cnn_minus_lightgbm": {
+    "difference_pp": -1.951219512195122,
+    "95pct_block_interval_pp": [
+      -3.2353391832375027,
+      -0.6494343731207974
+    ]
+  }
+}

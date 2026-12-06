@@ -1,0 +1,50 @@
+{
+  "experiment": "Post-hoc next-session scoring of archived five-day forecasts, not one-day retraining.",
+  "selection": "Random subset of the original matched test rows. The publisher excludes absolute future five-day returns <=1%.",
+  "target": "Next exchange-session adjusted close > chart-end adjusted close. Flat counts as not up.",
+  "forecast": "Saved probabilities (four decimals); >0.5 calls up.",
+  "saved_rows": 2000,
+  "scored_rows": 2000,
+  "symbols": 476,
+  "end_dates": [
+    "2023-01-03",
+    "2026-03-05"
+  ],
+  "missing_symbols": [],
+  "flat_rows": 3,
+  "five_day_sign_check": [
+    2000,
+    2000
+  ],
+  "five_day_median_abs_error_pp": 2.5000861467838753e-05,
+  "methods": {
+    "original_cnn": {
+      "n": 2000,
+      "correct": 1088,
+      "accuracy": 0.544,
+      "auc": 0.5232281339085245,
+      "predicted_up": 0.9445
+    },
+    "original_lightgbm": {
+      "n": 2000,
+      "correct": 1095,
+      "accuracy": 0.5475,
+      "auc": 0.5138288049648074,
+      "predicted_up": 1.0
+    },
+    "original_logreg": {
+      "n": 2000,
+      "correct": 1090,
+      "accuracy": 0.545,
+      "auc": 0.5108282247281717,
+      "predicted_up": 0.9815
+    },
+    "always_up": {
+      "n": 2000,
+      "correct": 1095,
+      "accuracy": 0.5475,
+      "auc": 0.5,
+      "predicted_up": 1.0
+    }
+  }
+}
